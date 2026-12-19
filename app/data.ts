@@ -1,4 +1,11 @@
 export const id = "a970167b-13a5-4887-a32a-5b88612d6e4e";
+export type Review = {
+  id: string;
+  rating: number;
+  author: string;
+  text: string;
+  link: string;
+};
 export const settings = {
   name: "Mozart Coffee",
   address: "Radès, Ben Arous",
@@ -236,4 +243,6 @@ export const products = [
   ...catalogue.filter((p) => !featured.includes(p.id)),
 ];
 export const seed = { categories, products, settings };
-export type Menu = typeof seed;
+export type Menu = Omit<typeof seed, "settings"> & {
+  settings: typeof settings & { reviews?: Review[] };
+};

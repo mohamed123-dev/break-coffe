@@ -1,4 +1,5 @@
 "use client";
+import { Reviews } from "./Reviews";
 import Wordmark from "./Wordmark";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -60,7 +61,7 @@ const icons = [
 const clean = (s: string) =>
   s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 export default function Home() {
-  const [menu, set] = useState(seed),
+  const [menu, set] = useState<import("./data").Menu>(seed),
     [lang, L] = useState(0),
     [dark, D] = useState(true),
     [cat, C] = useState(""),
@@ -423,6 +424,7 @@ export default function Home() {
           </div>
         )}
       </div>
+      <Reviews reviews={s.reviews} maps={s.maps} t={t} />
       <footer className="wrap flex flex-wrap gap-5 items-center py-10 border-t">
         <h3 aria-label={s.name}>
           {s.name === "Mozart Coffee" ? <Wordmark /> : s.name}

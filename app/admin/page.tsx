@@ -1,4 +1,5 @@
 "use client";
+import { ReviewEditor } from "../Reviews";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { Menu, Product } from "../data";
@@ -563,6 +564,18 @@ export default function Admin() {
             <button>Enregistrer</button>
           </form>
         </details>
+        <ReviewEditor
+          key={JSON.stringify(settings.reviews)}
+          reviews={settings.reviews}
+          save={(reviews) =>
+            run(() =>
+              save(
+                { ...menu, settings: { ...settings, reviews } },
+                "cafe_settings",
+              ),
+            )
+          }
+        />
         <details>
           <summary>Catégories</summary>
           {editor(false)}
