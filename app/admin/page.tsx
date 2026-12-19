@@ -123,6 +123,40 @@ export default function Admin() {
       S("Veuillez vous reconnecter.");
       return;
     }
+    if (kind === "email") {
+      const email = value.trim().toLowerCase();
+      if (email !== String(fields.get("repeatEmail")).trim().toLowerCase()) {
+        S("Les deux adresses ne correspondent pas.");
+        return;
+      }
+      const { data, error } = await (
+        await db()
+      ).functions.invoke("change-admin-email", {
+        body: { email, password: current },
+      });
+      if (error || data?.code !== "changed") {
+        const reason =
+          error?.context instanceof Response
+            ? (await error.context.json().catch(() => null))?.code
+            : "";
+        S(
+          reason === "password"
+            ? "Vérifiez votre mot de passe actuel."
+            : reason === "limit"
+              ? "Trop de tentatives. Réessayez plus tard."
+              : "Modification impossible. Vérifiez votre adresse et votre connexion.",
+        );
+        return;
+      }
+      form.reset();
+      M(undefined);
+      setAccount("");
+      await auth.signOut();
+      S(
+        "Adresse modifiée. Reconnectez-vous avec votre nouvelle adresse e-mail.",
+      );
+      return;
+    }
     const check = await auth.signInWithPassword({
       email: account,
       password: current,
@@ -131,26 +165,17 @@ export default function Admin() {
       S("Vérifiez votre mot de passe actuel et réessayez.");
       return;
     }
-    const { error } =
-      kind === "password"
-        ? await auth.updateUser({ password: value, current_password: current })
-        : await auth.updateUser(
-            { email: value },
-            { emailRedirectTo: location.origin + "/admin" },
-          );
+    const { error } = await auth.updateUser({
+      password: value,
+      current_password: current,
+    });
     if (error) {
       S(error.message);
       return;
     }
     form.reset();
-    if (kind === "password") {
-      await auth.signOut({ scope: "others" });
-      S("Mot de passe modifié.");
-    } else {
-      S(
-        "Confirmez le changement dans les e-mails reçus aux deux adresses, puis reconnectez-vous.",
-      );
-    }
+    await auth.signOut({ scope: "others" });
+    S("Mot de passe modifié.");
   }
   async function save(
     next: Menu,
@@ -424,20 +449,35 @@ export default function Admin() {
                     </label>
                   </>
                 ) : (
-                  <label>
-                    Nouvelle adresse e-mail
-                    <input
-                      required
-                      type="email"
-                      name="email"
-                      autoComplete="email"
-                    />
-                  </label>
+                  <>
+                    <p>
+                      Le changement est immédiat, sans lien de confirmation.
+                      Utilisez une adresse qui vous appartient.
+                    </p>
+                    <label>
+                      Nouvelle adresse e-mail
+                      <input
+                        required
+                        type="email"
+                        name="email"
+                        autoComplete="email"
+                      />
+                    </label>
+                    <label>
+                      Répéter la nouvelle adresse e-mail
+                      <input
+                        required
+                        type="email"
+                        name="repeatEmail"
+                        autoComplete="off"
+                      />
+                    </label>
+                  </>
                 )}
                 <button>
                   {kind === "password"
                     ? "Enregistrer le mot de passe"
-                    : "Envoyer la confirmation"}
+                    : "Enregistrer l’adresse e-mail"}
                 </button>
               </form>
             ))}
