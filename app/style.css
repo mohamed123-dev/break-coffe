@@ -5,24 +5,29 @@ html {
   scroll-behavior: smooth;
 }
 body {
-  --bg: #fbf5eb;
-  --paper: #fffdf8;
-  --ink: #4a1824;
-  --line: #e5d5c5;
-  --sub: #735f58;
+  --bg: #100d09;
+  --paper: #1e1812;
+  --ink: #faf1e3;
+  --line: #453729;
+  --sub: #ccbaa6;
+  --gold: #dec08a;
+  --accent-ink: #211609;
+  color-scheme: dark;
   background: var(--bg);
   color: var(--ink);
   font:
     500 15px "DM Sans Variable",
     sans-serif;
 }
-.dark {
-  --bg: #1d1014;
-  --paper: #301b21;
-  --ink: #fff5df;
-  --sub: #dac8b9;
-  --line: #593841;
-  color-scheme: dark;
+.light {
+  --bg: #faf4e9;
+  --paper: #fffcf5;
+  --ink: #291b10;
+  --line: #ded0bc;
+  --sub: #705944;
+  --gold: #66441e;
+  --accent-ink: #fffaf0;
+  color-scheme: light;
 }
 .wrap {
   width: 88%;
@@ -45,7 +50,6 @@ h3,
 .logo {
   font-size: 27px;
 }
-.logo span,
 .round {
   display: grid;
   place-items: center;
@@ -54,12 +58,11 @@ h3,
   height: 44px;
   flex: none;
 }
-.logo span,
 .strip button[aria-pressed="true"],
 .round[aria-pressed="true"],
 .admin button {
-  background: #701f34;
-  color: white;
+  background: var(--gold);
+  color: var(--accent-ink);
 }
 .round,
 .search,
@@ -82,7 +85,7 @@ dialog,
 }
 .hero {
   position: relative;
-  background: #270e17;
+  background: #110d08;
   color: #fff9eb;
   overflow: hidden;
 }
@@ -103,9 +106,9 @@ dialog,
   content: "";
   background: linear-gradient(
     90deg,
-    #310f1c 3%,
-    #310f1c 36%,
-    rgba(49, 15, 28, 0.83) 44%,
+    #161009 3%,
+    #161009 36%,
+    rgba(22, 16, 9, 0.83) 44%,
     transparent 70%
   );
 }
@@ -142,8 +145,8 @@ b,
   white-space: nowrap;
 }
 .cta {
-  background: #efcd95;
-  color: #37151a;
+  background: #ddc08d;
+  color: #24170e;
   padding: 15px 23px;
   font-weight: 700;
   gap: 18px;
@@ -244,7 +247,7 @@ b {
 }
 b {
   inset-inline-start: 14px;
-  background: #f7d699;
+  background: #e5cca0;
   color: #402c16;
   font-size: 12px;
   padding: 6px 10px;
@@ -275,7 +278,7 @@ dialog {
   overflow: auto;
 }
 dialog::backdrop {
-  background: #200a11aa;
+  background: #100c08aa;
   backdrop-filter: blur(5px);
 }
 .admin {
@@ -317,14 +320,11 @@ dialog::backdrop {
     font-size: 20px;
     gap: 7px;
   }
-  .logo span,
   .round {
     width: 36px;
     height: 36px;
   }
-  .logo svg {
-    width: 21px;
-  }
+
   header > div {
     gap: 10px !important;
   }
@@ -335,8 +335,8 @@ dialog::backdrop {
   }
   .hero:after {
     background:
-      linear-gradient(90deg, #290c16f5 15%, #290c1699 60%, #0002),
-      linear-gradient(0deg, #20081180, transparent);
+      linear-gradient(90deg, #140e08f5 15%, #140e0899 60%, #0002),
+      linear-gradient(0deg, #0d090580, transparent);
   }
   .hero .wrap {
     padding-block: 46px;
@@ -424,7 +424,7 @@ dialog::backdrop {
     width: 100%;
   }
   .hero h1 {
-    text-shadow: 0 2px 12px #310f1c;
+    text-shadow: 0 2px 12px #161009;
   }
 }
 .strip .grow {
@@ -434,21 +434,24 @@ dialog::backdrop {
   mask-image: linear-gradient(to right, transparent, #000 32px);
 }
 
-.logo span {
-  color: #ffdfab;
-  border: 3px double #deb47c;
-  font-size: 0.95em;
-}
 .hero {
   border-block: 1px solid #bd955d;
 }
 .hero h1 em {
   display: block;
-  margin-inline-start: 0.45em;
+  margin: -0.16em 0 0 1.2em;
+  font:
+    400 1.08em/1.04 "Mrs Saint Delafield",
+    cursive;
+  text-transform: none;
+  letter-spacing: normal;
+  color: #ead3b5;
+  transform: rotate(-5deg);
+  width: fit-content;
 }
 .hero .cta {
   border-radius: 6px;
-  outline: 1px solid #efcd9580;
+  outline: 1px solid #ddc08d80;
   outline-offset: 3px;
 }
 .tools small {
@@ -456,4 +459,47 @@ dialog::backdrop {
 }
 article {
   border-radius: 14px;
+}
+
+.logo,
+.hero h1 {
+  font-family: Italiana, Georgia, serif;
+  text-transform: uppercase;
+  font-weight: 400;
+  letter-spacing: 0.065em;
+}
+.logo {
+  text-align: center;
+  font-size: clamp(19px, 4vw, 27px);
+}
+.logo small {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--gold);
+  font:
+    600 8px "DM Sans Variable",
+    sans-serif;
+  letter-spacing: 0.35em;
+}
+.logo small::before,
+.logo small::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+}
+.hero img {
+  filter: sepia(0.23) brightness(0.78);
+}
+.hero h1 {
+  font-size: min(7.4vw, 110px);
+}
+strong {
+  color: var(--gold);
+}
+@media (max-width: 740px) {
+  .hero h1 {
+    font-size: 14vw;
+  }
 }

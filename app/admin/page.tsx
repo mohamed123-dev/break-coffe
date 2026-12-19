@@ -123,7 +123,7 @@ export default function Admin() {
     S("Enregistré");
   }
   const feedback = (
-    <p role="status" className="sticky top-0 bg-white z-10">
+    <p role="status" className="sticky top-0 bg-[var(--paper)] z-10">
       {busy ? "Patientez…" : msg}
     </p>
   );

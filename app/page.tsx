@@ -42,7 +42,7 @@ const clean = (s: string) =>
 export default function Home() {
   const [menu, set] = useState(seed),
     [lang, L] = useState(0),
-    [dark, D] = useState(false),
+    [dark, D] = useState(true),
     [cat, C] = useState(""),
     [q, Q] = useState(""),
     [fav, F] = useState<string[]>([]),
@@ -63,13 +63,13 @@ export default function Home() {
       })
       .catch(() => S(-1));
     L(Number(localStorage.lang || 0));
-    D(localStorage.dark === "true");
+    D(localStorage.mozartTheme !== "light");
     F(JSON.parse(localStorage.mozartFav || "[]"));
   }, []);
   useEffect(() => {
     document.documentElement.lang = tCode(lang);
     document.documentElement.dir = lang === 2 ? "rtl" : "ltr";
-    document.body.classList.toggle("dark", dark);
+    document.body.classList.toggle("light", !dark);
   }, [lang, dark]);
   const list = products.filter(
     (p) =>
@@ -118,11 +118,15 @@ export default function Home() {
   return (
     <main>
       <header className="wrap flex justify-between items-center">
-        <a className="logo flex items-center gap-3" href="#">
-          <span>
-            <i aria-hidden="true">M</i>
-          </span>
-          {s.name}
+        <a className="logo" href="#" dir="ltr" aria-label={s.name}>
+          {s.name === "Mozart Coffee" ? (
+            <>
+              Mozart
+              <small> Coffee </small>
+            </>
+          ) : (
+            s.name
+          )}
         </a>
         <div className="flex gap-5 items-center">
           <a
@@ -160,7 +164,7 @@ export default function Home() {
             aria-label={t("Thème", "Theme", "المظهر")}
             onClick={() => {
               D(!dark);
-              localStorage.dark = !dark;
+              localStorage.mozartTheme = dark ? "light" : "dark";
             }}
           >
             {dark ? <Sun /> : <Moon />}
