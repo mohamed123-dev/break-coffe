@@ -509,47 +509,103 @@ strong {
 .social-link:hover {
   color: var(--ink);
 }
-.hero img.triptych {
-  left: 39%;
-  width: 61%;
-  filter: none;
+
+.product-photo {
+  overflow: hidden;
 }
-.hero:has(.triptych)::after {
-  background: linear-gradient(90deg, #161009 39%, transparent 51%);
+.product-photo img,
+dialog img {
+  aspect-ratio: 1;
 }
-.lounge-gallery {
-  padding-block: 2.5rem;
-  border-top: 1px solid var(--line);
-  text-align: center;
+.dots {
+  align-items: center;
+  gap: 4px;
 }
-.lounge-photo {
-  aspect-ratio: 4/5;
-  background: url(/lounge.webp) no-repeat;
-  background-size: 300% auto;
-  border-radius: 10px;
+.hero img {
+  width: 60%;
+  left: 40%;
 }
-.lounge-gallery figcaption {
-  font:
-    400 clamp(18px, 3vw, 38px) Italiana,
-    Georgia,
-    serif;
-  margin-block: 12px;
-}
-.lounge-gallery small {
-  color: var(--sub);
+.hero:after {
+  background: linear-gradient(90deg, #161009 40%, transparent 64%);
 }
 @media (max-width: 740px) {
-  .hero img.triptych {
-    left: 35%;
-    width: 65%;
-    object-position: center;
-    object-fit: cover;
-    transform: scale(1.12);
+  .hero img {
+    left: 22%;
+    width: 88%;
   }
-  .hero {
-    overflow: hidden;
+  .hero:after {
+    background:
+      linear-gradient(90deg, #161009 22%, #161009aa 50%, transparent),
+      linear-gradient(0deg, #100a05aa, transparent 34%);
   }
-  .hero:has(.triptych)::after {
-    background: linear-gradient(90deg, #161009 34%, #16100988 62%, transparent);
+}
+@keyframes drift {
+  from {
+    scale: 1;
+  }
+  to {
+    scale: 1.07;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 15px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes pop {
+  50% {
+    scale: 1.28;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero img {
+    animation: drift 6s ease-out both;
+  }
+  .hero:has(.dots button[data-paused="true"]) img {
+    animation-play-state: paused;
+  }
+  .hero h1 {
+    animation: rise 0.65s ease-out both;
+  }
+  .hero .cta {
+    animation: rise 0.55s 0.2s both;
+  }
+  .dots span,
+  .strip button,
+  article,
+  .cta {
+    transition:
+      background-color 0.3s,
+      color 0.3s,
+      width 0.3s,
+      translate 0.3s,
+      border-color 0.3s;
+  }
+  .product-photo img {
+    transition: transform 0.55s ease;
+  }
+  .save[aria-pressed="true"] svg {
+    animation: pop 0.36s;
+  }
+  dialog[open] {
+    animation: rise 0.32s ease-out;
+  }
+  dialog[open] .details {
+    animation: rise 0.3s 0.08s both;
+  }
+  @media (hover: hover) {
+    article:hover,
+    .hero .cta:hover {
+      translate: 0 -4px;
+      border-color: var(--gold);
+    }
+    article:hover img {
+      transform: scale(1.065);
+    }
   }
 }

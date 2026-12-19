@@ -4,6 +4,8 @@ import {
   Coffee,
   MapPin,
   Moon,
+  Pause,
+  Play,
   Sun,
   Globe,
   ChevronDown,
@@ -23,7 +25,7 @@ import {
   ChevronRight,
   Bean,
 } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Product, seed } from "./data";
 import { read, visit } from "./store";
 function Instagram({ size }: { size: number }) {
@@ -67,6 +69,17 @@ export default function Home() {
     [item, I] = useState<Product>(),
     [status, S] = useState(0),
     [slide, A] = useState(0);
+  const reduced = useReducedMotion();
+  const [paused, pause] = useState(false);
+  const slides = ["/hero.webp", "/tiramisu.webp", "/mojito.webp"];
+  useEffect(() => {
+    if (paused || reduced || item) return;
+    const timer = window.setTimeout(
+      () => A((i) => (i + 1) % slides.length),
+      5500,
+    );
+    return () => window.clearTimeout(timer);
+  }, [paused, reduced, item, slide, slides.length]);
   const dialog = useRef<HTMLDialogElement>(null),
     nav = useRef<HTMLDivElement>(null);
   const t = (...ss: string[]) => ss[lang] || ss[0];
@@ -198,15 +211,18 @@ export default function Home() {
         </div>
       </header>
       <section className="hero">
-        <motion.img
-          className={slide === 0 ? "triptych" : undefined}
-          key={slide}
-          initial={{ opacity: 0.5 }}
-          animate={{ opacity: 1 }}
-          src={["/lounge.webp", "/hero.webp", "/12.webp"][slide]}
-          alt=""
-          fetchPriority="high"
-        />
+        <AnimatePresence initial={false}>
+          <motion.img
+            key={slide}
+            src={slides[slide]}
+            alt=""
+            fetchPriority="high"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reduced ? 0 : 0.8 }}
+          />
+        </AnimatePresence>
         <div className="wrap relative">
           <div className="eyebrow flex items-center gap-3">
             <span className="w-9 h-px bg-current" />
@@ -226,12 +242,28 @@ export default function Home() {
             <ArrowDown size={18} />
           </a>
           <div className="dots flex">
-            {[0, 1, 2].map((i) => (
+            {!reduced && (
+              <button
+                data-paused={paused}
+                aria-label={
+                  paused
+                    ? t("Lecture", "Play", "تشغيل")
+                    : t("Pause", "Pause", "إيقاف مؤقت")
+                }
+                onClick={() => pause(!paused)}
+              >
+                {paused ? <Play size={15} /> : <Pause size={15} />}
+              </button>
+            )}
+            {slides.map((_, i) => (
               <button
                 key={i}
                 aria-label={"Photo " + (i + 1)}
                 aria-pressed={slide === i}
-                onClick={() => A(i)}
+                onClick={() => {
+                  A(i);
+                  pause(true);
+                }}
               >
                 <span />
               </button>
@@ -350,11 +382,15 @@ export default function Home() {
           </button>
         ) : (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
-            {list.map((p) => (
+            {list.map((p, index) => (
               <motion.article
-                initial={{ opacity: 0.4, y: 6 }}
+                initial={reduced ? false : { opacity: 0, y: 24 }}
+                transition={{
+                  duration: reduced ? 0 : 0.4,
+                  delay: reduced ? 0 : Math.min(index, 5) * 0.055,
+                }}
                 animate={{ opacity: 1, y: 0 }}
-                key={p.id}
+                key={cat + p.id}
               >
                 <button
                   className="text-start block w-full"
@@ -363,7 +399,9 @@ export default function Home() {
                     dialog.current?.showModal();
                   }}
                 >
-                  <img loading="lazy" src={p.image} alt="" />
+                  <div className="product-photo">
+                    <img loading="lazy" src={p.image} alt="" />
+                  </div>
                   {p.popular && (
                     <b>
                       <Star size={13} fill="currentColor" />
@@ -391,46 +429,6 @@ export default function Home() {
           </div>
         )}
       </div>
-      {s.instagram && (
-        <section className="wrap lounge-gallery">
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-            <h2>{t("Moments Mozart", "Mozart moments", "لحظات موزارت")}</h2>
-            <a
-              className="social-link flex items-center gap-2"
-              href={s.instagram}
-            >
-              <Instagram size={18} />
-              {t(
-                "Voir sur Instagram",
-                "View on Instagram",
-                "شاهد على إنستغرام",
-              )}
-            </a>
-          </div>
-          <div className="grid grid-cols-3 gap-2 sm:gap-5" dir="ltr">
-            {[
-              t("Mojito", "Mojito", "موهيتو"),
-              t("Tiramisu", "Tiramisu", "تيراميسو"),
-              t("Crêpe", "Crêpe", "كريب"),
-            ].map((name, index) => (
-              <figure key={index}>
-                <div
-                  className="lounge-photo"
-                  style={{ backgroundPosition: index * 50 + "% center" }}
-                />
-                <figcaption>{name}</figcaption>
-              </figure>
-            ))}
-          </div>
-          <small>
-            {t(
-              "Illustrations générées par IA",
-              "AI-generated illustrations",
-              "صور توضيحية مولّدة بالذكاء الاصطناعي",
-            )}
-          </small>
-        </section>
-      )}
       <footer className="wrap flex flex-wrap gap-5 items-center py-10 border-t">
         <h3>{s.name}</h3>
         <a href={s.maps} className="flex gap-2">
@@ -443,15 +441,16 @@ export default function Home() {
         {s.demo && (
           <small>
             {t(
-              "Carte de démonstration · Photos illustratives et tarifs à confirmer",
-              "Demo menu · Illustrative photos and unconfirmed prices",
-              "قائمة تجريبية · الصور توضيحية والأسعار غير مؤكدة",
+              "Carte de démonstration · Visuels illustratifs dont images IA · Tarifs à confirmer",
+              "Demo menu · Includes AI imagery · Prices unconfirmed",
+              "قائمة تجريبية · تشمل صورًا مولّدة بالذكاء الاصطناعي والأسعار غير مؤكدة",
             )}
           </small>
         )}
       </footer>
       <dialog
         ref={dialog}
+        onClose={() => I(undefined)}
         onClick={(e) => {
           if (e.target === dialog.current) dialog.current.close();
         }}

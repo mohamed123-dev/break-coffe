@@ -25,7 +25,18 @@ for (const file of ["migrations/001_init", "seed"])
 await db.exec(
   `insert into auth.users values('${id}');insert into admin_users values('${id}','${id}');insert into cafes values('${other}','second');insert into categories(cafe_id,id,n) values('${other}','cat0',array['Test']);set role anon;select visit('${id}');select visit('${other}');`,
 );
-assert.equal((await db.query("select * from products")).rows.length, 20);
+assert.equal((await db.query("select * from products")).rows.length, 24);
+assert.equal(new Set(seed.products.map((p) => p.id)).size, 24);
+assert.deepEqual(
+  seed.products.slice(0, 5).map((p) => p.image),
+  [
+    "/tiramisu.webp",
+    "/mojito.webp",
+    "/crepe.webp",
+    "/shake.webp",
+    "/smoothie.webp",
+  ],
+);
 assert.equal(seed.products.filter((p) => p.source).length, 0);
 await assert.rejects(db.query("delete from products"));
 await assert.rejects(db.query("select * from menu_visits"));

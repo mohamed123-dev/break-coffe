@@ -12,7 +12,7 @@ const cats = [
   "Cafés|Coffee|قهوة",
   "Boissons chaudes|Hot drinks|مشروبات ساخنة",
   "Boissons froides|Cold drinks|مشروبات باردة",
-  "Jus frais|Fresh juices|عصائر",
+  "Jus et smoothies|Juices & smoothies|عصائر وسموذي",
   "Milkshakes|Milkshakes|ميلك شيك",
   "Petit déjeuner|Breakfast|فطور",
   "Crêpes et gaufres|Crêpes & waffles|كريب ووافل",
@@ -34,7 +34,7 @@ export type Product = {
   available: boolean;
   source: boolean;
 };
-const rows: [number, number, number, string, string, boolean?][] = [
+const rows: [number, number | string, number, string, string, boolean?][] = [
   [
     0,
     18,
@@ -91,9 +91,9 @@ const rows: [number, number, number, string, string, boolean?][] = [
   ],
   [
     4,
-    10,
+    "shake",
     12,
-    "Milkshake chocolat|Chocolate shake|ميلك شيك الشوكولاتة",
+    "Milkshake chocolat|Chocolate milkshake|ميلك شيك الشوكولاتة",
     "Glace chocolat et crème fouettée.|Chocolate ice cream and whipped cream.|مثلجات الشوكولاتة وكريمة مخفوقة",
   ],
   [
@@ -187,8 +187,36 @@ const rows: [number, number, number, string, string, boolean?][] = [
     "Jusqu’à 11 h · Pour deux, avec cafés, deux jus et un litre d’eau.|Until 11 am · For two, including coffees, two juices and a litre of water.|حتى الحادية عشرة · لشخصين مع قهوة وعصيرين ولتر ماء",
     false,
   ],
+  [
+    7,
+    "tiramisu",
+    14,
+    "Tiramisu Nutella|Nutella tiramisu|تيراميسو نوتيلا",
+    "Mascarpone, biscuits au café et noisettes grillées.|Mascarpone, coffee-soaked biscuits and roasted hazelnuts.|ماسكاربوني وبسكويت بالقهوة وبندق محمّص",
+  ],
+  [
+    2,
+    "mojito",
+    10,
+    "Mojito fraise|Strawberry mojito|موهيتو فراولة",
+    "Fraise, menthe fraîche, citron vert et eau pétillante.|Strawberries, fresh mint, lime and sparkling water.|فراولة ونعناع طازج وليمون أخضر ومياه غازية",
+  ],
+  [
+    6,
+    "crepe",
+    15,
+    "Crêpe choco-fraise|Chocolate strawberry crêpe|كريب بالشوكولاتة والفراولة",
+    "Chocolat fondu, fraises et éclats de noisette.|Melted chocolate, strawberries and crushed hazelnuts.|شوكولاتة ذائبة وفراولة وبندق مجروش",
+  ],
+  [
+    3,
+    "smoothie",
+    11,
+    "Smoothie tropical|Tropical smoothie|سموذي استوائي",
+    "Mangue et ananas mixés avec de la glace.|Mango and pineapple blended with ice.|مانجو وأناناس مخفوقان مع الثلج",
+  ],
 ];
-export const products: Product[] = rows.map(
+const catalogue: Product[] = rows.map(
   ([c, img, price, n, d, popular = false], i) => ({
     id: "p" + i,
     n: n.split("|"),
@@ -201,5 +229,11 @@ export const products: Product[] = rows.map(
     image: "/" + img + ".webp",
   }),
 );
+// Keep existing IDs stable for saved favorites.
+const featured = ["p20", "p21", "p22", "p7", "p23"];
+export const products = [
+  ...featured.map((id) => catalogue.find((p) => p.id === id)!),
+  ...catalogue.filter((p) => !featured.includes(p.id)),
+];
 export const seed = { categories, products, settings };
 export type Menu = typeof seed;
