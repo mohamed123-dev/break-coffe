@@ -96,7 +96,7 @@ export default function Admin() {
       localStorage.salt = salt;
       localStorage.lock = lock;
       F(false);
-      V(+localStorage.visits || 0);
+      V(+localStorage.mozartVisits || 0);
     }
     M(await read());
   }
@@ -118,7 +118,7 @@ export default function Admin() {
         .select()
         .single();
       if (r.error) throw r.error;
-    } else localStorage.menu = JSON.stringify(next);
+    } else localStorage.mozartMenu = JSON.stringify(next);
     M(next);
     S("Enregistré");
   }
@@ -130,7 +130,7 @@ export default function Admin() {
   if (!menu)
     return (
       <main className="admin">
-        <h2>Break Coffee</h2>
+        <h2>Mozart Coffee</h2>
         <p>
           {remote
             ? "Administration"
@@ -343,7 +343,7 @@ export default function Admin() {
             </label>
             <button>Générer</button>
             {qr && (
-              <a href={qr} download="break-coffee.png">
+              <a href={qr} download="mozart-coffee.png">
                 <img src={qr} width={220} alt="QR" />
                 Télécharger le PNG
               </a>

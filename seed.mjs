@@ -1,6 +1,6 @@
 import { seed, id } from "./app/data.ts";
 const quote = (s) => "'" + s.replaceAll("'", "''") + "'";
-console.log("insert into cafes values ('" + id + "','break-coffee');");
+console.log("insert into cafes values ('" + id + "','mozart-coffee');");
 console.log(
   "insert into cafe_settings values ('" +
     id +

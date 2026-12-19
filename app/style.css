@@ -5,11 +5,11 @@ html {
   scroll-behavior: smooth;
 }
 body {
-  --bg: #faf8f2;
-  --paper: #fffefa;
-  --ink: #133e33;
-  --line: #e2e1d8;
-  --sub: #676960;
+  --bg: #fbf5eb;
+  --paper: #fffdf8;
+  --ink: #4a1824;
+  --line: #e5d5c5;
+  --sub: #735f58;
   background: var(--bg);
   color: var(--ink);
   font:
@@ -17,11 +17,11 @@ body {
     sans-serif;
 }
 .dark {
-  --bg: #101d19;
-  --paper: #192c25;
+  --bg: #1d1014;
+  --paper: #301b21;
   --ink: #fff5df;
-  --sub: #c4c7bd;
-  --line: #37493e;
+  --sub: #dac8b9;
+  --line: #593841;
   color-scheme: dark;
 }
 .wrap {
@@ -58,7 +58,7 @@ h3,
 .strip button[aria-pressed="true"],
 .round[aria-pressed="true"],
 .admin button {
-  background: #124735;
+  background: #701f34;
   color: white;
 }
 .round,
@@ -82,7 +82,7 @@ dialog,
 }
 .hero {
   position: relative;
-  background: #101f19;
+  background: #270e17;
   color: #fff9eb;
   overflow: hidden;
 }
@@ -103,9 +103,9 @@ dialog,
   content: "";
   background: linear-gradient(
     90deg,
-    #10251e 3%,
-    #10251e 36%,
-    rgba(16, 37, 30, 0.83) 44%,
+    #310f1c 3%,
+    #310f1c 36%,
+    rgba(49, 15, 28, 0.83) 44%,
     transparent 70%
   );
 }
@@ -123,7 +123,7 @@ dialog,
 }
 h1 {
   font-weight: 550;
-  font-size: clamp(54px, 5.3vw, 86px);
+  font-size: clamp(64px, 7vw, 108px);
   margin: 15px 0 30px;
 }
 em {
@@ -143,7 +143,7 @@ b,
 }
 .cta {
   background: #efcd95;
-  color: #132e23;
+  color: #37151a;
   padding: 15px 23px;
   font-weight: 700;
   gap: 18px;
@@ -275,7 +275,7 @@ dialog {
   overflow: auto;
 }
 dialog::backdrop {
-  background: #081e19aa;
+  background: #200a11aa;
   backdrop-filter: blur(5px);
 }
 .admin {
@@ -335,8 +335,8 @@ dialog::backdrop {
   }
   .hero:after {
     background:
-      linear-gradient(90deg, #0b231cf5 15%, #0b231c99 60%, #0002),
-      linear-gradient(0deg, #071a1480, transparent);
+      linear-gradient(90deg, #290c16f5 15%, #290c1699 60%, #0002),
+      linear-gradient(0deg, #20081180, transparent);
   }
   .hero .wrap {
     padding-block: 46px;
@@ -345,7 +345,7 @@ dialog::backdrop {
     font-size: 10px;
   }
   h1 {
-    font-size: 10.3vw;
+    font-size: 14vw;
     line-height: 1.19;
   }
   .cta {
@@ -424,7 +424,7 @@ dialog::backdrop {
     width: 100%;
   }
   .hero h1 {
-    text-shadow: 0 2px 12px #10251e;
+    text-shadow: 0 2px 12px #310f1c;
   }
 }
 .strip .grow {
@@ -432,4 +432,28 @@ dialog::backdrop {
 }
 [dir="rtl"] .strip .grow {
   mask-image: linear-gradient(to right, transparent, #000 32px);
+}
+
+.logo span {
+  color: #ffdfab;
+  border: 3px double #deb47c;
+  font-size: 0.95em;
+}
+.hero {
+  border-block: 1px solid #bd955d;
+}
+.hero h1 em {
+  display: block;
+  margin-inline-start: 0.45em;
+}
+.hero .cta {
+  border-radius: 6px;
+  outline: 1px solid #efcd9580;
+  outline-offset: 3px;
+}
+.tools small {
+  color: var(--sub);
+}
+article {
+  border-radius: 14px;
 }

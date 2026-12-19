@@ -64,7 +64,7 @@ export default function Home() {
       .catch(() => S(-1));
     L(Number(localStorage.lang || 0));
     D(localStorage.dark === "true");
-    F(JSON.parse(localStorage.fav || "[]"));
+    F(JSON.parse(localStorage.mozartFav || "[]"));
   }, []);
   useEffect(() => {
     document.documentElement.lang = tCode(lang);
@@ -73,7 +73,7 @@ export default function Home() {
   }, [lang, dark]);
   const list = products.filter(
     (p) =>
-      (!cat || (cat === "photo" ? p.source : cat === p.category_id)) &&
+      (!cat || cat === p.category_id) &&
       (!only || fav.includes(p.id)) &&
       clean([...p.n, ...p.d].join(" ")).includes(clean(q.trim())),
   );
@@ -92,13 +92,7 @@ export default function Home() {
       <p>{t(...p.d)}</p>
       {s.demo && (
         <small className="block mt-2">
-          {p.source
-            ? t(
-                "Tarif photographié · à confirmer",
-                "Pictured price · unconfirmed",
-                "سعر مصوّر غير مؤكد",
-              )
-            : t("Prix de démonstration", "Demo price", "سعر تجريبي")}
+          {t("Prix de démonstration", "Demo price", "سعر تجريبي")}
         </small>
       )}
       <small className="flex items-center gap-2 mt-3">
@@ -126,7 +120,7 @@ export default function Home() {
       <header className="wrap flex justify-between items-center">
         <a className="logo flex items-center gap-3" href="#">
           <span>
-            <Coffee size={26} />
+            <i aria-hidden="true">M</i>
           </span>
           {s.name}
         </a>
@@ -136,8 +130,8 @@ export default function Home() {
             className="hidden sm:flex items-center gap-2 border-e pe-5"
           >
             <MapPin size={17} />
-            {s.address === "Tunis, Tunisie"
-              ? t(s.address, "Tunis, Tunisia", "تونس، تونس")
+            {s.address === "Radès, Ben Arous"
+              ? t(s.address, "Radès, Ben Arous", "رادس، بن عروس")
               : s.address}
           </a>
           <label className="relative flex items-center gap-2">
@@ -185,12 +179,16 @@ export default function Home() {
         <div className="wrap relative">
           <div className="eyebrow flex items-center gap-3">
             <span className="w-9 h-px bg-current" />
-            {s.name} • Tunis
+            {t("Radès · Ben Arous", "Radès · Ben Arous", "رادس · بن عروس")}
           </div>
-          <h1 dir="ltr">
-            Take a break.
-            <br />
-            <em>Enjoy your coffee.</em>
+          <h1 dir="ltr" aria-label={s.name}>
+            {s.name === "Mozart Coffee" ? (
+              <>
+                Mozart <em>Coffee</em>
+              </>
+            ) : (
+              s.name
+            )}
           </h1>
           <a className="cta" href="#menu">
             {t("Découvrir notre menu", "Explore our menu", "اكتشف قائمتنا")}{" "}
@@ -212,7 +210,18 @@ export default function Home() {
       </section>
       <div id="menu" className="wrap">
         <div className="tools flex items-center justify-between gap-3 flex-wrap">
-          <h2>{t("Notre menu", "Our menu", "قائمتنا")}</h2>
+          <div>
+            <h2>{t("Notre menu", "Our menu", "قائمتنا")}</h2>
+            {s.demo && (
+              <small>
+                {t(
+                  "Exemple de carte · Prix à confirmer",
+                  "Sample menu · Prices unconfirmed",
+                  "قائمة تجريبية · الأسعار غير مؤكدة",
+                )}
+              </small>
+            )}
+          </div>
           <div className="flex gap-3 items-center">
             <label className="search flex gap-3 items-center">
               <Search size={19} />
@@ -244,45 +253,32 @@ export default function Home() {
       <div className="sticky top-0 z-10 strip">
         <div className="wrap flex items-center">
           <div ref={nav} className="flex overflow-auto gap-2.5 grow">
-            {[
-              { id: "", n: ["Tout", "All", "الكل"] },
-              ...(s.demo
-                ? [
-                    {
-                      id: "photo",
-                      n: [
-                        "Sur la carte photo",
-                        "On the pictured menu",
-                        "من صورة القائمة",
-                      ],
-                    },
-                  ]
-                : []),
-              ...categories,
-            ].map((c, i) => {
-              const Icon = i ? icons[+c.id.slice(3)] || Utensils : LayoutGrid;
-              return (
-                <button
-                  key={c.id}
-                  aria-pressed={cat === c.id}
-                  onClick={(e) => {
-                    C(c.id);
-                    e.currentTarget.scrollIntoView({
-                      block: "nearest",
-                      inline: "center",
-                    });
-                    if (
-                      document.querySelector("#menu")!.getBoundingClientRect()
-                        .top < 0
-                    )
-                      document.querySelector("#menu")!.scrollIntoView();
-                  }}
-                >
-                  <Icon size={17} />
-                  {t(...c.n)}
-                </button>
-              );
-            })}
+            {[{ id: "", n: ["Tout", "All", "الكل"] }, ...categories].map(
+              (c, i) => {
+                const Icon = i ? icons[+c.id.slice(3)] || Utensils : LayoutGrid;
+                return (
+                  <button
+                    key={c.id}
+                    aria-pressed={cat === c.id}
+                    onClick={(e) => {
+                      C(c.id);
+                      e.currentTarget.scrollIntoView({
+                        block: "nearest",
+                        inline: "center",
+                      });
+                      if (
+                        document.querySelector("#menu")!.getBoundingClientRect()
+                          .top < 0
+                      )
+                        document.querySelector("#menu")!.scrollIntoView();
+                    }}
+                  >
+                    <Icon size={17} />
+                    {t(...c.n)}
+                  </button>
+                );
+              },
+            )}
           </div>
           <button
             aria-label={t("Autres catégories", "More categories", "المزيد")}
@@ -354,7 +350,7 @@ export default function Home() {
                       ? fav.filter((x) => x !== p.id)
                       : [...fav, p.id];
                     F(next);
-                    localStorage.fav = JSON.stringify(next);
+                    localStorage.mozartFav = JSON.stringify(next);
                   }}
                 >
                   <Heart fill={fav.includes(p.id) ? "currentColor" : "none"} />
@@ -399,27 +395,7 @@ export default function Home() {
               <X />
             </button>
             <img src={item.image} alt="" />
-            <div className="details">
-              {info(item)}
-              {s.demo && (
-                <small className="block mt-4">
-                  {item.source ? (
-                    <a
-                      className="underline"
-                      href="https://restaurantguru.com/Break-Coffee-Tunis/menu"
-                    >
-                      {t(
-                        "Prix photographié · à confirmer",
-                        "Photographed price · unconfirmed",
-                        "سعر مصوّر غير مؤكد",
-                      )}
-                    </a>
-                  ) : (
-                    t("Prix de démonstration", "Demo price", "سعر تجريبي")
-                  )}
-                </small>
-              )}
-            </div>
+            <div className="details">{info(item)}</div>
           </div>
         )}
       </dialog>

@@ -3,9 +3,9 @@ import "@fontsource-variable/playfair-display";
 import "@fontsource-variable/playfair-display/wght-italic.css";
 import "./style.css";
 export const metadata = {
-  title: "Break Coffee — Menu | Tunis",
+  title: "Mozart Coffee — Menu | Radès",
   description:
-    "Explorez la carte de démonstration de Break Coffee à Tunis. Cafés, boissons, petit déjeuner et desserts.",
+    "Explorez la carte de démonstration de Mozart Coffee à Radès. Cafés, boissons, petit déjeuner et desserts.",
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

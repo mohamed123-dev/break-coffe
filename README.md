@@ -1,4 +1,4 @@
-# Break Coffee · Tunis
+# Mozart Coffee · Radès
 
 Next.js 15, React, TypeScript, Tailwind, Framer Motion et Lucide. Utiliser Node 24 et npm.
 
@@ -10,7 +10,7 @@ Sans variables, créer un mot de passe au premier accès à /admin. Le verrou PB
 
 ## Contenu
 
-[Photo de carte](https://menu02.restaurantguru.com/m9/Break-Coffee-menu-xbg.jpg) publiée sur [Restaurant Guru](https://restaurantguru.com/Break-Coffee-Tunis/menu). Prix lus en TND pour Express 4,000, Cappuccino 7,500, Américain , Café crème et Capucin 4,200, café turc 6,000, supplément arôme 2,000, croissant 2,500, Classique 9,000, Continental 18,000 et Break pour deux 36,000. Date et validité inconnues. Autres prix, descriptions, popularité et disponibilités illustratifs. Les fiches détaillées indiquent la provenance. Images illustratives Unsplash, identifiants dans photos.txt (https://images.unsplash.com/photo-ID). Lien Maps fourni par le client. Téléphone, Instagram et horaires à compléter après vérification. Valider avec le propriétaire et remplacer les exemples avant de retirer la mention de démonstration dans Informations du café.
+Tous les produits, prix et disponibilités sont des exemples à confirmer auprès de Mozart Coffee à Radès. Images illustratives Unsplash, identifiants dans photos.txt (https://images.unsplash.com/photo-ID). Lien Maps fourni par le client. Téléphone, Instagram et horaires à compléter après vérification. Valider avec le propriétaire et remplacer les exemples avant de retirer la mention de démonstration dans Informations du café.
 
 Modifier app/data.ts puis lancer `node seed.mjs > supabase/seed.sql` pour régénérer le jeu initial. Les données déjà enregistrées restent prioritaires.
 
@@ -21,7 +21,7 @@ Modifier app/data.ts puis lancer `node seed.mjs > supabase/seed.sql` pour régé
 
 ```sql
 insert into public.admin_users(cafe_id,user_id)
-values ('e9ab50ec-5086-4856-b2fc-70af28031601','UUID_UTILISATEUR');
+values ('a970167b-13a5-4887-a32a-5b88612d6e4e','UUID_UTILISATEUR');
 ```
 
 3. Copier .env.example en .env.local et renseigner URL et clé publique anon ou publishable. Ne jamais utiliser de clé secrète ou service_role. Relancer Next. Se connecter sur /admin par e-mail. Vérifier un ajout, une photo et les statistiques depuis deux appareils avant diffusion.

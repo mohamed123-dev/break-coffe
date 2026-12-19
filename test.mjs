@@ -11,6 +11,8 @@ for (const p of seed.products) {
 assert(
   (await qr.toDataURL("https://example.org")).startsWith("data:image/png"),
 );
+assert.equal(seed.settings.demo, true);
+assert.equal(seed.settings.name, "Mozart Coffee");
 const db = new PGlite();
 const other = "00000000-0000-4000-8000-000000000002";
 await db.exec(`create role anon;create role authenticated;create schema auth;grant usage on schema auth to authenticated;
@@ -24,7 +26,7 @@ await db.exec(
   `insert into auth.users values('${id}');insert into admin_users values('${id}','${id}');insert into cafes values('${other}','second');insert into categories(cafe_id,id,n) values('${other}','cat0',array['Test']);set role anon;select visit('${id}');select visit('${other}');`,
 );
 assert.equal((await db.query("select * from products")).rows.length, 20);
-assert.equal(seed.products.filter((p) => p.source).length, 11);
+assert.equal(seed.products.filter((p) => p.source).length, 0);
 await assert.rejects(db.query("delete from products"));
 await assert.rejects(db.query("select * from menu_visits"));
 await db.exec("set role authenticated");

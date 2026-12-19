@@ -11,7 +11,7 @@ export async function db() {
   ));
 }
 export async function read(): Promise<Menu> {
-  if (!remote) return JSON.parse(localStorage.menu || "null") || seed;
+  if (!remote) return JSON.parse(localStorage.mozartMenu || "null") || seed;
   const s = await db();
   const [a, b, c] = await Promise.all([
     s.from("categories").select().eq("cafe_id", cafe).order("position"),
@@ -24,5 +24,5 @@ export async function read(): Promise<Menu> {
 export async function visit() {
   if (remote) {
     await (await db()).rpc("visit", { target: cafe });
-  } else localStorage.visits = Number(localStorage.visits || 0) + 1;
+  } else localStorage.mozartVisits = Number(localStorage.mozartVisits || 0) + 1;
 }

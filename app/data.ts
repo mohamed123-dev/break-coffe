@@ -1,8 +1,8 @@
-export const id = "e9ab50ec-5086-4856-b2fc-70af28031601";
+export const id = "a970167b-13a5-4887-a32a-5b88612d6e4e";
 export const settings = {
-  name: "Break Coffee",
-  address: "Tunis, Tunisie",
-  maps: "https://maps.app.goo.gl/2vqY1JnSdrrFbMfB8",
+  name: "Mozart Coffee",
+  address: "Radès, Ben Arous",
+  maps: "https://share.google/beschr2QcFWgVDYHY",
   phone: "",
   hours: "",
   instagram: "",
@@ -34,14 +34,13 @@ export type Product = {
   available: boolean;
   source: boolean;
 };
-const rows: [number, number, number, string, string, boolean?, boolean?][] = [
+const rows: [number, number, number, string, string, boolean?][] = [
   [
     0,
     18,
     4,
     "Express|Espresso|إسبريسو",
     "Café court et intense, fine crema.|Short, bold coffee with a fine crema.|قهوة مركزة مع كريمة رقيقة",
-    true,
     true,
   ],
   [
@@ -50,7 +49,6 @@ const rows: [number, number, number, string, string, boolean?, boolean?][] = [
     7.5,
     "Cappuccino|Cappuccino|كابتشينو",
     "Espresso et mousse de lait veloutée.|Espresso with silky milk foam.|إسبريسو ورغوة حليب ناعمة",
-    true,
     true,
   ],
   [
@@ -75,7 +73,6 @@ const rows: [number, number, number, string, string, boolean?, boolean?][] = [
     "Américain|Americano|أمريكانو",
     "Espresso allongé à l’eau chaude.|Espresso with hot water.|إسبريسو مع ماء ساخن",
     false,
-    true,
   ],
   [
     0,
@@ -84,7 +81,6 @@ const rows: [number, number, number, string, string, boolean?, boolean?][] = [
     "Café crème|White coffee|قهوة بالحليب",
     "Un café doux au lait chaud.|Mellow coffee with warm milk.|قهوة خفيفة مع حليب ساخن",
     false,
-    true,
   ],
   [
     1,
@@ -142,7 +138,6 @@ const rows: [number, number, number, string, string, boolean?, boolean?][] = [
     "Capucin|Capucin|كابوسان",
     "Café court avec une touche de lait.|Short coffee with a dash of milk.|قهوة قصيرة مع قليل من الحليب",
     false,
-    true,
   ],
   [
     0,
@@ -151,7 +146,6 @@ const rows: [number, number, number, string, string, boolean?, boolean?][] = [
     "Café turc|Turkish coffee|قهوة تركية",
     "Café finement moulu.|Finely ground coffee.|بن مطحون ناعما",
     false,
-    true,
   ],
   [
     0,
@@ -160,7 +154,6 @@ const rows: [number, number, number, string, string, boolean?, boolean?][] = [
     "Supplément arôme|Extra flavour|إضافة نكهة",
     "En complément du café.|Coffee add-on.|إضافة للقهوة",
     false,
-    true,
   ],
   [
     5,
@@ -169,7 +162,6 @@ const rows: [number, number, number, string, string, boolean?, boolean?][] = [
     "Croissant|Croissant|كرواسون",
     "À la pièce.|One pastry.|قطعة واحدة",
     false,
-    true,
   ],
   [
     5,
@@ -178,7 +170,6 @@ const rows: [number, number, number, string, string, boolean?, boolean?][] = [
     "Classique|Classic|كلاسيكي",
     "Jusqu’à 9 h · Jus, café au choix, croissant ou cake et eau 0,5 L.|Until 9 am · Juice, choice of coffee, croissant or cake and 0.5 L water.|حتى التاسعة · عصير وقهوة حسب الاختيار وكرواسون أو كيك ونصف لتر ماء",
     false,
-    true,
   ],
   [
     5,
@@ -187,27 +178,25 @@ const rows: [number, number, number, string, string, boolean?, boolean?][] = [
     "Continental|Continental|كونتيننتال",
     "Jusqu’à 11 h · Café, jus, eau, croissant ou cake, tartine beurre et confiture, omelette au fromage, pain, yaourt, fromages et charcuterie.|Until 11 am · Coffee, juice, water, croissant or cake, toast with butter and jam, cheese omelette, bread, yoghurt, cheeses and cold cuts.|حتى الحادية عشرة · قهوة وعصير وماء وكرواسون أو كيك وخبز بالزبدة والمربى وعجة بالجبن وخبز وياغورت وأجبان ولحوم باردة",
     false,
-    true,
   ],
   [
     5,
     3,
     36,
-    "Break · 2 personnes|Break for two|بريك لشخصين",
+    "Duo Mozart|Mozart for two|موزارت لشخصين",
     "Jusqu’à 11 h · Pour deux, avec cafés, deux jus et un litre d’eau.|Until 11 am · For two, including coffees, two juices and a litre of water.|حتى الحادية عشرة · لشخصين مع قهوة وعصيرين ولتر ماء",
     false,
-    true,
   ],
 ];
 export const products: Product[] = rows.map(
-  ([c, img, price, n, d, popular = false, source = false], i) => ({
+  ([c, img, price, n, d, popular = false], i) => ({
     id: "p" + i,
     n: n.split("|"),
     d: d.split("|"),
     price,
     popular,
     available: i !== 12,
-    source,
+    source: false,
     category_id: "cat" + c,
     image: "/" + img + ".webp",
   }),
