@@ -1,4 +1,5 @@
 "use client";
+import Wordmark from "./Wordmark";
 import { useEffect, useRef, useState } from "react";
 import {
   Coffee,
@@ -149,14 +150,7 @@ export default function Home() {
     <main>
       <header className="wrap flex justify-between items-center">
         <a className="logo" href="#" dir="ltr" aria-label={s.name}>
-          {s.name === "Mozart Coffee" ? (
-            <>
-              Mozart
-              <small> Coffee </small>
-            </>
-          ) : (
-            s.name
-          )}
+          {s.name === "Mozart Coffee" ? <Wordmark /> : s.name}
         </a>
         <div className="flex gap-5 items-center">
           {s.instagram && (
@@ -430,7 +424,9 @@ export default function Home() {
         )}
       </div>
       <footer className="wrap flex flex-wrap gap-5 items-center py-10 border-t">
-        <h3>{s.name}</h3>
+        <h3 aria-label={s.name}>
+          {s.name === "Mozart Coffee" ? <Wordmark /> : s.name}
+        </h3>
         <a href={s.maps} className="flex gap-2">
           <MapPin size={18} />
           Google Maps

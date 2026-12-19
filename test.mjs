@@ -13,6 +13,10 @@ assert(
 );
 assert.equal(seed.settings.demo, true);
 assert.equal(seed.settings.name, "Mozart Coffee");
+assert.equal(
+  new Set(seed.products.map((p) => p.image)).size,
+  seed.products.length,
+);
 const db = new PGlite();
 const other = "00000000-0000-4000-8000-000000000002";
 await db.exec(`create role anon;create role authenticated;create schema auth;grant usage on schema auth to authenticated;

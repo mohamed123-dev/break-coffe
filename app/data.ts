@@ -141,7 +141,7 @@ const rows: [number, number | string, number, string, string, boolean?][] = [
   ],
   [
     0,
-    4,
+    "turkish",
     6,
     "Café turc|Turkish coffee|قهوة تركية",
     "Café finement moulu.|Finely ground coffee.|بن مطحون ناعما",
@@ -149,7 +149,7 @@ const rows: [number, number | string, number, string, string, boolean?][] = [
   ],
   [
     0,
-    3,
+    "syrup",
     2,
     "Supplément arôme|Extra flavour|إضافة نكهة",
     "En complément du café.|Coffee add-on.|إضافة للقهوة",
@@ -165,7 +165,7 @@ const rows: [number, number | string, number, string, string, boolean?][] = [
   ],
   [
     5,
-    21,
+    "classic",
     9,
     "Classique|Classic|كلاسيكي",
     "Jusqu’à 9 h · Jus, café au choix, croissant ou cake et eau 0,5 L.|Until 9 am · Juice, choice of coffee, croissant or cake and 0.5 L water.|حتى التاسعة · عصير وقهوة حسب الاختيار وكرواسون أو كيك ونصف لتر ماء",
@@ -173,7 +173,7 @@ const rows: [number, number | string, number, string, string, boolean?][] = [
   ],
   [
     5,
-    11,
+    "continental",
     18,
     "Continental|Continental|كونتيننتال",
     "Jusqu’à 11 h · Café, jus, eau, croissant ou cake, tartine beurre et confiture, omelette au fromage, pain, yaourt, fromages et charcuterie.|Until 11 am · Coffee, juice, water, croissant or cake, toast with butter and jam, cheese omelette, bread, yoghurt, cheeses and cold cuts.|حتى الحادية عشرة · قهوة وعصير وماء وكرواسون أو كيك وخبز بالزبدة والمربى وعجة بالجبن وخبز وياغورت وأجبان ولحوم باردة",
@@ -181,7 +181,7 @@ const rows: [number, number | string, number, string, string, boolean?][] = [
   ],
   [
     5,
-    3,
+    "duo",
     36,
     "Duo Mozart|Mozart for two|موزارت لشخصين",
     "Jusqu’à 11 h · Pour deux, avec cafés, deux jus et un litre d’eau.|Until 11 am · For two, including coffees, two juices and a litre of water.|حتى الحادية عشرة · لشخصين مع قهوة وعصيرين ولتر ماء",

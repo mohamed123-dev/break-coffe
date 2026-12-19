@@ -5,13 +5,13 @@ html {
   scroll-behavior: smooth;
 }
 body {
-  --bg: #100d09;
-  --paper: #1e1812;
-  --ink: #faf1e3;
-  --line: #453729;
-  --sub: #ccbaa6;
-  --gold: #dec08a;
-  --accent-ink: #211609;
+  --bg: #090909;
+  --paper: #141413;
+  --ink: #fff9ee;
+  --line: #393327;
+  --sub: #c2b9a8;
+  --gold: #e6c378;
+  --accent-ink: #1c1609;
   color-scheme: dark;
   background: var(--bg);
   color: var(--ink);
@@ -85,7 +85,7 @@ dialog,
 }
 .hero {
   position: relative;
-  background: #110d08;
+  background: #090909;
   color: #fff9eb;
   overflow: hidden;
 }
@@ -106,8 +106,8 @@ dialog,
   content: "";
   background: linear-gradient(
     90deg,
-    #161009 3%,
-    #161009 36%,
+    #090909 3%,
+    #090909 36%,
     rgba(22, 16, 9, 0.83) 44%,
     transparent 70%
   );
@@ -122,7 +122,7 @@ dialog,
   letter-spacing: 0.23em;
   font-weight: 700;
   text-transform: uppercase;
-  color: #ebc78f;
+  color: #eaca84;
 }
 h1 {
   font-weight: 550;
@@ -335,7 +335,7 @@ dialog::backdrop {
   }
   .hero:after {
     background:
-      linear-gradient(90deg, #140e08f5 15%, #140e0899 60%, #0002),
+      linear-gradient(90deg, #090909f5 15%, #09090999 60%, #0002),
       linear-gradient(0deg, #0d090580, transparent);
   }
   .hero .wrap {
@@ -424,7 +424,7 @@ dialog::backdrop {
     width: 100%;
   }
   .hero h1 {
-    text-shadow: 0 2px 12px #161009;
+    text-shadow: 0 2px 12px #090909;
   }
 }
 .strip .grow {
@@ -435,7 +435,7 @@ dialog::backdrop {
 }
 
 .hero {
-  border-block: 1px solid #bd955d;
+  border-block: 1px solid #846934;
 }
 .hero h1 em {
   display: block;
@@ -445,7 +445,7 @@ dialog::backdrop {
     cursive;
   text-transform: none;
   letter-spacing: normal;
-  color: #ead3b5;
+  color: #eac470;
   transform: rotate(-5deg);
   width: fit-content;
 }
@@ -472,25 +472,18 @@ article {
   text-align: center;
   font-size: clamp(19px, 4vw, 27px);
 }
-.logo small {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--gold);
-  font:
-    600 8px "DM Sans Variable",
-    sans-serif;
-  letter-spacing: 0.35em;
+.wordmark {
+  width: clamp(124px, 15vw, 182px);
+  height: auto;
+  display: block;
 }
-.logo small::before,
-.logo small::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: currentColor;
+@media (max-width: 360px) {
+  .wordmark {
+    width: 108px;
+  }
 }
 .hero img {
-  filter: sepia(0.23) brightness(0.78);
+  filter: brightness(0.93);
 }
 .hero h1 {
   font-size: min(7.4vw, 110px);
@@ -526,7 +519,7 @@ dialog img {
   left: 40%;
 }
 .hero:after {
-  background: linear-gradient(90deg, #161009 40%, transparent 64%);
+  background: linear-gradient(90deg, #090909 40%, transparent 64%);
 }
 @media (max-width: 740px) {
   .hero img {
@@ -535,7 +528,7 @@ dialog img {
   }
   .hero:after {
     background:
-      linear-gradient(90deg, #161009 22%, #161009aa 50%, transparent),
+      linear-gradient(90deg, #090909 22%, #090909aa 50%, transparent),
       linear-gradient(0deg, #100a05aa, transparent 34%);
   }
 }
@@ -608,4 +601,55 @@ dialog img {
       transform: scale(1.065);
     }
   }
+}
+
+.hero .cta,
+.strip button[aria-pressed="true"],
+b {
+  background: linear-gradient(110deg, #b98c43, #f5dd9e 45%, #e0b664);
+  color: #171106;
+}
+.hero .cta {
+  outline-color: #c9a46199;
+}
+.dots [aria-pressed="true"] span {
+  background: #f4ce7f;
+}
+header {
+  border-color: var(--line);
+}
+header a,
+footer a {
+  transition: color 0.2s;
+}
+header a:hover,
+footer a:hover {
+  color: var(--gold);
+}
+header a.border-e,
+footer {
+  border-color: var(--line);
+}
+.tools h2 {
+  font-family: Italiana, Georgia, serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+.tools h2:after {
+  content: "";
+  display: inline-block;
+  width: 1.6em;
+  height: 1px;
+  vertical-align: middle;
+  margin-inline-start: 0.45em;
+  background: var(--gold);
+}
+article h3 {
+  font-weight: 550;
+}
+article strong {
+  font-variant-numeric: tabular-nums;
+}
+article .details {
+  border-top: 1px solid var(--line);
 }
