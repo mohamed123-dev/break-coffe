@@ -58,6 +58,48 @@ const icons = [
 ];
 const clean = (s: string) =>
   s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+const clips = ["/18.webp", "/tiramisu.webp", "/mojito.webp"];
+
+function MenuMedia({ image, active }: { image: string; active: boolean }) {
+  const video = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [failed, fail] = useState(false);
+  useEffect(() => {
+    const el = video.current;
+    if (!el) return;
+    let current = true;
+    if (active) {
+      el.play().catch(() => {
+        if (current) fail(true);
+      });
+    } else {
+      el.pause();
+    }
+    return () => {
+      current = false;
+    };
+  }, [active, image]);
+  return (
+    <>
+      <img src={image} alt="" loading={active ? "eager" : "lazy"} />
+      {clips.includes(image) && !failed && (
+        <video
+          ref={video}
+          className={playing ? "visible-clip" : ""}
+          aria-hidden="true"
+          muted
+          playsInline
+          loop
+          preload="none"
+          onPlaying={() => setPlaying(true)}
+          onError={() => fail(true)}
+          src={image.replace(".webp", ".mp4")}
+        />
+      )}
+    </>
+  );
+}
+
 export default function Home() {
   const [menu, set] = useState(seed),
     [lang, L] = useState(0),
@@ -71,7 +113,9 @@ export default function Home() {
     [slide, A] = useState(0);
   const reduced = useReducedMotion();
   const [paused, pause] = useState(false);
-  const slides = ["/hero.webp", "/tiramisu.webp", "/mojito.webp"];
+  const slides = clips;
+  const [preview, setPreview] = useState("");
+  const canPlay = reduced === false && !paused;
   useEffect(() => {
     if (paused || reduced || item) return;
     const timer = window.setTimeout(
@@ -212,16 +256,16 @@ export default function Home() {
       </header>
       <section className="hero">
         <AnimatePresence initial={false}>
-          <motion.img
+          <motion.div
+            className="hero-film"
             key={slide}
-            src={slides[slide]}
-            alt=""
-            fetchPriority="high"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: reduced ? 0 : 0.8 }}
-          />
+            transition={{ duration: reduced ? 0 : 0.65 }}
+          >
+            <MenuMedia image={slides[slide]} active={canPlay && !item} />
+          </motion.div>
         </AnimatePresence>
         <div className="wrap relative">
           <div className="eyebrow flex items-center gap-3">
@@ -262,7 +306,7 @@ export default function Home() {
                 aria-pressed={slide === i}
                 onClick={() => {
                   A(i);
-                  pause(true);
+                  pause(false);
                 }}
               >
                 <span />
@@ -394,13 +438,20 @@ export default function Home() {
               >
                 <button
                   className="text-start block w-full"
+                  onMouseEnter={() => setPreview(p.id)}
+                  onMouseLeave={() => setPreview("")}
+                  onFocus={() => setPreview(p.id)}
+                  onBlur={() => setPreview("")}
                   onClick={() => {
                     I(p);
                     dialog.current?.showModal();
                   }}
                 >
                   <div className="product-photo">
-                    <img loading="lazy" src={p.image} alt="" />
+                    <MenuMedia
+                      image={p.image}
+                      active={canPlay && !item && preview === p.id}
+                    />
                   </div>
                   {p.popular && (
                     <b>
@@ -464,7 +515,9 @@ export default function Home() {
             >
               <X />
             </button>
-            <img src={item.image} alt="" />
+            <div className="product-photo">
+              <MenuMedia image={item.image} active={canPlay} />
+            </div>
             <div className="details">{info(item)}</div>
           </div>
         )}
