@@ -10,7 +10,7 @@ Sans variables, créer un mot de passe au premier accès à /admin. Le verrou PB
 
 ## Contenu
 
-Tous les produits, prix et disponibilités sont des exemples à confirmer auprès de Mozart Coffee à Radès. Images illustratives Unsplash, identifiants dans photos.txt (https://images.unsplash.com/photo-ID). Lien Maps fourni par le client. Téléphone, Instagram et horaires à compléter après vérification. Valider avec le propriétaire et remplacer les exemples avant de retirer la mention de démonstration dans Informations du café.
+Tous les produits, prix et disponibilités sont des exemples à confirmer auprès de Mozart Coffee à Radès. Le triptyque lounge.webp est une illustration générée par IA inspirée des stories à la une de [Mozart Coffee Lounge](https://www.instagram.com/mozart_coffee_lounge/). Autres images illustratives Unsplash, identifiants dans photos.txt (https://images.unsplash.com/photo-ID). Lien Maps fourni par le client. Téléphone et horaires à compléter après vérification. Valider avec le propriétaire et remplacer les exemples avant de retirer la mention de démonstration dans Informations du café.
 
 Modifier app/data.ts puis lancer `node seed.mjs > supabase/seed.sql` pour régénérer le jeu initial. Les données déjà enregistrées restent prioritaires.
 

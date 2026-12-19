@@ -5,7 +5,7 @@ export const settings = {
   maps: "https://share.google/beschr2QcFWgVDYHY",
   phone: "",
   hours: "",
-  instagram: "",
+  instagram: "https://www.instagram.com/mozart_coffee_lounge/",
   demo: true,
 };
 const cats = [

@@ -26,6 +26,23 @@ import {
 import { motion } from "framer-motion";
 import { Product, seed } from "./data";
 import { read, visit } from "./store";
+function Instagram({ size }: { size: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      aria-hidden="true"
+    >
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
 const icons = [
   Bean,
   Coffee,
@@ -129,6 +146,15 @@ export default function Home() {
           )}
         </a>
         <div className="flex gap-5 items-center">
+          {s.instagram && (
+            <a
+              href={s.instagram}
+              aria-label="Instagram"
+              className="social-link"
+            >
+              <Instagram size={19} />
+            </a>
+          )}
           <a
             href={s.maps}
             className="hidden sm:flex items-center gap-2 border-e pe-5"
@@ -173,10 +199,11 @@ export default function Home() {
       </header>
       <section className="hero">
         <motion.img
+          className={slide === 0 ? "triptych" : undefined}
           key={slide}
           initial={{ opacity: 0.5 }}
           animate={{ opacity: 1 }}
-          src={["/hero.webp", "/6.webp", "/12.webp"][slide]}
+          src={["/lounge.webp", "/hero.webp", "/12.webp"][slide]}
           alt=""
           fetchPriority="high"
         />
@@ -364,6 +391,46 @@ export default function Home() {
           </div>
         )}
       </div>
+      {s.instagram && (
+        <section className="wrap lounge-gallery">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <h2>{t("Moments Mozart", "Mozart moments", "لحظات موزارت")}</h2>
+            <a
+              className="social-link flex items-center gap-2"
+              href={s.instagram}
+            >
+              <Instagram size={18} />
+              {t(
+                "Voir sur Instagram",
+                "View on Instagram",
+                "شاهد على إنستغرام",
+              )}
+            </a>
+          </div>
+          <div className="grid grid-cols-3 gap-2 sm:gap-5" dir="ltr">
+            {[
+              t("Mojito", "Mojito", "موهيتو"),
+              t("Tiramisu", "Tiramisu", "تيراميسو"),
+              t("Crêpe", "Crêpe", "كريب"),
+            ].map((name, index) => (
+              <figure key={index}>
+                <div
+                  className="lounge-photo"
+                  style={{ backgroundPosition: index * 50 + "% center" }}
+                />
+                <figcaption>{name}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <small>
+            {t(
+              "Illustrations générées par IA",
+              "AI-generated illustrations",
+              "صور توضيحية مولّدة بالذكاء الاصطناعي",
+            )}
+          </small>
+        </section>
+      )}
       <footer className="wrap flex flex-wrap gap-5 items-center py-10 border-t">
         <h3>{s.name}</h3>
         <a href={s.maps} className="flex gap-2">

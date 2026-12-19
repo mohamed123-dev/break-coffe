@@ -1,5 +1,5 @@
 insert into cafes values ('a970167b-13a5-4887-a32a-5b88612d6e4e','mozart-coffee');
-insert into cafe_settings values ('a970167b-13a5-4887-a32a-5b88612d6e4e','{"name":"Mozart Coffee","address":"Radès, Ben Arous","maps":"https://share.google/beschr2QcFWgVDYHY","phone":"","hours":"","instagram":"","demo":true}');
+insert into cafe_settings values ('a970167b-13a5-4887-a32a-5b88612d6e4e','{"name":"Mozart Coffee","address":"Radès, Ben Arous","maps":"https://share.google/beschr2QcFWgVDYHY","phone":"","hours":"","instagram":"https://www.instagram.com/mozart_coffee_lounge/","demo":true}');
 insert into categories (cafe_id,id,n) values ('a970167b-13a5-4887-a32a-5b88612d6e4e','cat0',array['Cafés','Coffee','قهوة']);
 insert into categories (cafe_id,id,n) values ('a970167b-13a5-4887-a32a-5b88612d6e4e','cat1',array['Boissons chaudes','Hot drinks','مشروبات ساخنة']);
 insert into categories (cafe_id,id,n) values ('a970167b-13a5-4887-a32a-5b88612d6e4e','cat2',array['Boissons froides','Cold drinks','مشروبات باردة']);

@@ -503,3 +503,53 @@ strong {
     font-size: 14vw;
   }
 }
+.social-link {
+  color: var(--gold);
+}
+.social-link:hover {
+  color: var(--ink);
+}
+.hero img.triptych {
+  left: 39%;
+  width: 61%;
+  filter: none;
+}
+.hero:has(.triptych)::after {
+  background: linear-gradient(90deg, #161009 39%, transparent 51%);
+}
+.lounge-gallery {
+  padding-block: 2.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+.lounge-photo {
+  aspect-ratio: 4/5;
+  background: url(/lounge.webp) no-repeat;
+  background-size: 300% auto;
+  border-radius: 10px;
+}
+.lounge-gallery figcaption {
+  font:
+    400 clamp(18px, 3vw, 38px) Italiana,
+    Georgia,
+    serif;
+  margin-block: 12px;
+}
+.lounge-gallery small {
+  color: var(--sub);
+}
+@media (max-width: 740px) {
+  .hero img.triptych {
+    left: 35%;
+    width: 65%;
+    object-position: center;
+    object-fit: cover;
+    transform: scale(1.12);
+  }
+  .hero {
+    overflow: hidden;
+  }
+  .hero:has(.triptych)::after {
+    background: linear-gradient(90deg, #161009 34%, #16100988 62%, transparent);
+  }
+}
