@@ -21,6 +21,7 @@ async function photo(f: File) {
 }
 type Cat = Menu["categories"][number];
 export default function Admin() {
+  const [account, setAccount] = useState("");
   const [menu, M] = useState<Menu>(),
     [msg, S] = useState(""),
     [first, F] = useState(false),
@@ -67,6 +68,7 @@ export default function Admin() {
         .select("*", { head: true, count: "exact" })
         .eq("cafe_id", cafe);
       if (stats.error) throw Error();
+      setAccount(data.user.email || "");
       V(stats.count || 0);
     } else {
       const enc = new TextEncoder(),
@@ -99,6 +101,56 @@ export default function Admin() {
       V(+localStorage.mozartVisits || 0);
     }
     M(await read());
+  }
+  async function updateAccount(
+    form: HTMLFormElement,
+    kind: "email" | "password",
+  ) {
+    const fields = new FormData(form);
+    const current = String(fields.get("current"));
+    const value = String(fields.get(kind));
+    if (kind === "password" && value !== fields.get("confirm")) {
+      S("Les mots de passe ne correspondent pas.");
+      return;
+    }
+    if (kind === "email" && value.toLowerCase() === account.toLowerCase()) {
+      S("Saisissez une autre adresse e-mail.");
+      return;
+    }
+    const { auth } = await db();
+    const session = await auth.getUser();
+    if (session.data.user?.email !== account) {
+      S("Veuillez vous reconnecter.");
+      return;
+    }
+    const check = await auth.signInWithPassword({
+      email: account,
+      password: current,
+    });
+    if (check.error || check.data.user.id !== session.data.user.id) {
+      S("Vérifiez votre mot de passe actuel et réessayez.");
+      return;
+    }
+    const { error } =
+      kind === "password"
+        ? await auth.updateUser({ password: value, current_password: current })
+        : await auth.updateUser(
+            { email: value },
+            { emailRedirectTo: location.origin + "/admin" },
+          );
+    if (error) {
+      S(error.message);
+      return;
+    }
+    form.reset();
+    if (kind === "password") {
+      await auth.signOut({ scope: "others" });
+      S("Mot de passe modifié.");
+    } else {
+      S(
+        "Confirmez le changement dans les e-mails reçus aux deux adresses, puis reconnectez-vous.",
+      );
+    }
   }
   async function save(
     next: Menu,
@@ -311,6 +363,7 @@ export default function Admin() {
       </a>{" "}
       <button
         onClick={async () => {
+          setAccount("");
           M(undefined);
           S("");
           if (remote) await (await db()).auth.signOut();
@@ -320,6 +373,76 @@ export default function Admin() {
       </button>
       {feedback}
       <fieldset disabled={busy}>
+        {remote && (
+          <details>
+            <summary>Mon compte</summary>
+            <p className="p-4 break-all">{account}</p>
+            {(["password", "email"] as const).map((kind) => (
+              <form
+                key={kind}
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  const form = event.currentTarget;
+                  run(() => updateAccount(form, kind));
+                }}
+              >
+                <h3>
+                  {kind === "password"
+                    ? "Modifier le mot de passe"
+                    : "Modifier l’adresse e-mail"}
+                </h3>
+                <input type="hidden" autoComplete="username" value={account} />
+                <label>
+                  Mot de passe actuel
+                  <input
+                    required
+                    type="password"
+                    name="current"
+                    autoComplete="current-password"
+                  />
+                </label>
+                {kind === "password" ? (
+                  <>
+                    <label>
+                      Nouveau mot de passe (12 caractères minimum)
+                      <input
+                        required
+                        type="password"
+                        minLength={12}
+                        name="password"
+                        autoComplete="new-password"
+                      />
+                    </label>
+                    <label>
+                      Confirmer le nouveau mot de passe
+                      <input
+                        required
+                        type="password"
+                        name="confirm"
+                        autoComplete="new-password"
+                      />
+                    </label>
+                  </>
+                ) : (
+                  <label>
+                    Nouvelle adresse e-mail
+                    <input
+                      required
+                      type="email"
+                      name="email"
+                      autoComplete="email"
+                    />
+                  </label>
+                )}
+                <button>
+                  {kind === "password"
+                    ? "Enregistrer le mot de passe"
+                    : "Envoyer la confirmation"}
+                </button>
+              </form>
+            ))}
+          </details>
+        )}
         <details>
           <summary>QR code</summary>
           <form
