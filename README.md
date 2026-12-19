@@ -16,6 +16,8 @@ Modifier app/data.ts puis lancer `node seed.mjs > supabase/seed.sql` pour régé
 
 ## Supabase
 
+La production Vercel utilise le projet Mozart Coffee configuré dans next.config.js (URL et clé publique uniquement). Pour un autre projet, définir les deux variables NEXT_PUBLIC_SUPABASE_URL et NEXT_PUBLIC_SUPABASE_ANON_KEY. En local et en prévisualisation, sans variables, les données restent dans le navigateur. Les anciennes modifications locales ne sont pas synchronisées.
+
 1. Créer un projet gratuit. Dans SQL Editor, exécuter une seule fois supabase/migrations/001_init.sql puis supabase/seed.sql sur un projet vierge.
 2. Créer le propriétaire dans Authentication > Users, confirmer son adresse et désactiver les inscriptions publiques si inutiles. Remplacer UUID_UTILISATEUR par son UUID dans la requête suivante.
 
